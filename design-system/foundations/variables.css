@@ -1,0 +1,435 @@
+/**
+ * Sapra.AI Design System — CSS Custom Properties
+ *
+ * All design tokens exposed as CSS variables.
+ * Light mode is the default; dark mode is activated via [data-theme="dark"]
+ * or the prefers-color-scheme media query.
+ *
+ * Import this file once at the root of your application.
+ */
+
+/* =========================================================================
+   Font imports
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* =========================================================================
+   Color primitives — always available regardless of theme
+   ========================================================================= */
+
+:root {
+  /* Violet */
+  --color-violet-50:  #f5f3ff;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+  --color-violet-950: #2e1065;
+
+  /* Cyan */
+  --color-cyan-50:  #ecfeff;
+  --color-cyan-100: #cffafe;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+  --color-cyan-700: #0e7490;
+  --color-cyan-800: #155e75;
+  --color-cyan-900: #164e63;
+  --color-cyan-950: #083344;
+
+  /* Slate */
+  --color-slate-50:  #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  /* Green */
+  --color-green-50:  #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+
+  /* Amber */
+  --color-amber-50:  #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-900: #78350f;
+  --color-amber-950: #451a03;
+
+  /* Red */
+  --color-red-50:  #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+
+  /* Blue */
+  --color-blue-50:  #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+}
+
+/* =========================================================================
+   Semantic tokens — Light mode (default)
+   ========================================================================= */
+
+:root,
+[data-theme="light"] {
+  /* Brand */
+  --color-brand-primary:        var(--color-violet-600);
+  --color-brand-primary-hover:  var(--color-violet-700);
+  --color-brand-primary-active: var(--color-violet-800);
+  --color-brand-primary-subtle: var(--color-violet-50);
+  --color-brand-primary-muted:  var(--color-violet-100);
+  --color-brand-accent:         var(--color-cyan-500);
+  --color-brand-accent-hover:   var(--color-cyan-600);
+  --color-brand-accent-subtle:  var(--color-cyan-50);
+
+  /* Text */
+  --color-text-primary:   var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-600);
+  --color-text-tertiary:  var(--color-slate-400);
+  --color-text-disabled:  var(--color-slate-300);
+  --color-text-inverse:   #ffffff;
+  --color-text-on-brand:  #ffffff;
+  --color-text-link:      var(--color-violet-600);
+  --color-text-link-hover:var(--color-violet-700);
+
+  /* Background */
+  --color-bg-default:  #ffffff;
+  --color-bg-subtle:   var(--color-slate-50);
+  --color-bg-muted:    var(--color-slate-100);
+  --color-bg-overlay:  rgba(15, 23, 42, 0.6);
+  --color-bg-inverse:  var(--color-slate-900);
+
+  /* Surface */
+  --color-surface-default:  #ffffff;
+  --color-surface-raised:   #ffffff;
+  --color-surface-overlay:  #ffffff;
+  --color-surface-sunken:   var(--color-slate-50);
+  --color-surface-brand:    var(--color-violet-600);
+
+  /* Border */
+  --color-border-default: var(--color-slate-200);
+  --color-border-subtle:  var(--color-slate-100);
+  --color-border-strong:  var(--color-slate-300);
+  --color-border-focus:   var(--color-violet-500);
+  --color-border-brand:   var(--color-violet-500);
+  --color-border-error:   var(--color-red-500);
+
+  /* Semantic */
+  --color-success:          var(--color-green-600);
+  --color-success-subtle:   var(--color-green-50);
+  --color-success-muted:    var(--color-green-100);
+  --color-warning:          var(--color-amber-500);
+  --color-warning-subtle:   var(--color-amber-50);
+  --color-warning-muted:    var(--color-amber-100);
+  --color-error:            var(--color-red-600);
+  --color-error-subtle:     var(--color-red-50);
+  --color-error-muted:      var(--color-red-100);
+  --color-info:             var(--color-blue-600);
+  --color-info-subtle:      var(--color-blue-50);
+  --color-info-muted:       var(--color-blue-100);
+
+  /* Icon */
+  --color-icon-default: var(--color-slate-600);
+  --color-icon-subtle:  var(--color-slate-400);
+  --color-icon-inverse: #ffffff;
+  --color-icon-brand:   var(--color-violet-600);
+
+  /* Shadows */
+  --shadow-xs:    0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm:    0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md:    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg:    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl:    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl:   0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+  --shadow-brand-sm: 0 0 0 3px rgba(139, 92, 246, 0.25);
+  --shadow-brand-md: 0 0 0 4px rgba(139, 92, 246, 0.3);
+  --shadow-error-sm: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+/* =========================================================================
+   Semantic tokens — Dark mode
+   ========================================================================= */
+
+[data-theme="dark"],
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* Brand */
+    --color-brand-primary:        var(--color-violet-500);
+    --color-brand-primary-hover:  var(--color-violet-400);
+    --color-brand-primary-active: var(--color-violet-300);
+    --color-brand-primary-subtle: var(--color-violet-950);
+    --color-brand-primary-muted:  var(--color-violet-900);
+    --color-brand-accent:         var(--color-cyan-400);
+    --color-brand-accent-hover:   var(--color-cyan-300);
+    --color-brand-accent-subtle:  var(--color-cyan-950);
+
+    /* Text */
+    --color-text-primary:    var(--color-slate-50);
+    --color-text-secondary:  var(--color-slate-300);
+    --color-text-tertiary:   var(--color-slate-500);
+    --color-text-disabled:   var(--color-slate-600);
+    --color-text-inverse:    var(--color-slate-900);
+    --color-text-link:       var(--color-violet-400);
+    --color-text-link-hover: var(--color-violet-300);
+
+    /* Background */
+    --color-bg-default:  var(--color-slate-950);
+    --color-bg-subtle:   var(--color-slate-900);
+    --color-bg-muted:    var(--color-slate-800);
+    --color-bg-overlay:  rgba(2, 6, 23, 0.8);
+    --color-bg-inverse:  var(--color-slate-50);
+
+    /* Surface */
+    --color-surface-default:  var(--color-slate-900);
+    --color-surface-raised:   var(--color-slate-800);
+    --color-surface-overlay:  var(--color-slate-800);
+    --color-surface-sunken:   var(--color-slate-950);
+
+    /* Border */
+    --color-border-default: var(--color-slate-700);
+    --color-border-subtle:  var(--color-slate-800);
+    --color-border-strong:  var(--color-slate-600);
+    --color-border-focus:   var(--color-violet-400);
+    --color-border-brand:   var(--color-violet-400);
+    --color-border-error:   var(--color-red-400);
+
+    /* Semantic */
+    --color-success:        var(--color-green-400);
+    --color-success-subtle: var(--color-green-950);
+    --color-success-muted:  var(--color-green-900);
+    --color-warning:        var(--color-amber-400);
+    --color-warning-subtle: var(--color-amber-950);
+    --color-warning-muted:  var(--color-amber-900);
+    --color-error:          var(--color-red-400);
+    --color-error-subtle:   var(--color-red-950);
+    --color-error-muted:    var(--color-red-900);
+    --color-info:           var(--color-blue-400);
+    --color-info-subtle:    var(--color-blue-950);
+    --color-info-muted:     var(--color-blue-900);
+
+    /* Icon */
+    --color-icon-default: var(--color-slate-300);
+    --color-icon-subtle:  var(--color-slate-500);
+    --color-icon-brand:   var(--color-violet-400);
+
+    /* Shadows */
+    --shadow-xs:    0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-sm:    0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+    --shadow-md:    0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+    --shadow-lg:    0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    --shadow-xl:    0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+    --shadow-2xl:   0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+  }
+}
+
+[data-theme="dark"] {
+  --color-brand-primary:        var(--color-violet-500);
+  --color-brand-primary-hover:  var(--color-violet-400);
+  --color-brand-primary-active: var(--color-violet-300);
+  --color-brand-primary-subtle: var(--color-violet-950);
+  --color-brand-primary-muted:  var(--color-violet-900);
+  --color-brand-accent:         var(--color-cyan-400);
+  --color-brand-accent-hover:   var(--color-cyan-300);
+  --color-brand-accent-subtle:  var(--color-cyan-950);
+  --color-text-primary:    var(--color-slate-50);
+  --color-text-secondary:  var(--color-slate-300);
+  --color-text-tertiary:   var(--color-slate-500);
+  --color-text-disabled:   var(--color-slate-600);
+  --color-text-inverse:    var(--color-slate-900);
+  --color-text-link:       var(--color-violet-400);
+  --color-text-link-hover: var(--color-violet-300);
+  --color-bg-default:  var(--color-slate-950);
+  --color-bg-subtle:   var(--color-slate-900);
+  --color-bg-muted:    var(--color-slate-800);
+  --color-bg-overlay:  rgba(2, 6, 23, 0.8);
+  --color-bg-inverse:  var(--color-slate-50);
+  --color-surface-default:  var(--color-slate-900);
+  --color-surface-raised:   var(--color-slate-800);
+  --color-surface-overlay:  var(--color-slate-800);
+  --color-surface-sunken:   var(--color-slate-950);
+  --color-border-default: var(--color-slate-700);
+  --color-border-subtle:  var(--color-slate-800);
+  --color-border-strong:  var(--color-slate-600);
+  --color-border-focus:   var(--color-violet-400);
+  --color-border-brand:   var(--color-violet-400);
+  --color-border-error:   var(--color-red-400);
+  --color-success:        var(--color-green-400);
+  --color-success-subtle: var(--color-green-950);
+  --color-success-muted:  var(--color-green-900);
+  --color-warning:        var(--color-amber-400);
+  --color-warning-subtle: var(--color-amber-950);
+  --color-warning-muted:  var(--color-amber-900);
+  --color-error:          var(--color-red-400);
+  --color-error-subtle:   var(--color-red-950);
+  --color-error-muted:    var(--color-red-900);
+  --color-info:           var(--color-blue-400);
+  --color-info-subtle:    var(--color-blue-950);
+  --color-info-muted:     var(--color-blue-900);
+  --color-icon-default: var(--color-slate-300);
+  --color-icon-subtle:  var(--color-slate-500);
+  --color-icon-brand:   var(--color-violet-400);
+  --shadow-xs:    0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm:    0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+  --shadow-md:    0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg:    0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-xl:    0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  --shadow-2xl:   0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================================================
+   Typography variables
+   ========================================================================= */
+
+:root {
+  --font-sans:  "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono:  "JetBrains Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+
+  --font-size-2xs: 11px;
+  --font-size-xs:  12px;
+  --font-size-sm:  14px;
+  --font-size-md:  16px;
+  --font-size-lg:  18px;
+  --font-size-xl:  20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-size-4xl: 36px;
+  --font-size-5xl: 48px;
+  --font-size-6xl: 60px;
+  --font-size-7xl: 72px;
+
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  --line-height-none:    1;
+  --line-height-tight:   1.25;
+  --line-height-snug:    1.375;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose:   2;
+
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight:   -0.025em;
+  --letter-spacing-normal:  0em;
+  --letter-spacing-wide:    0.025em;
+  --letter-spacing-wider:   0.05em;
+  --letter-spacing-widest:  0.1em;
+}
+
+/* =========================================================================
+   Spacing variables
+   ========================================================================= */
+
+:root {
+  --space-0:    0px;
+  --space-px:   1px;
+  --space-0-5:  2px;
+  --space-1:    4px;
+  --space-1-5:  6px;
+  --space-2:    8px;
+  --space-2-5:  10px;
+  --space-3:    12px;
+  --space-3-5:  14px;
+  --space-4:    16px;
+  --space-5:    20px;
+  --space-6:    24px;
+  --space-7:    28px;
+  --space-8:    32px;
+  --space-9:    36px;
+  --space-10:   40px;
+  --space-12:   48px;
+  --space-14:   56px;
+  --space-16:   64px;
+  --space-20:   80px;
+  --space-24:   96px;
+  --space-32:   128px;
+  --space-40:   160px;
+  --space-48:   192px;
+  --space-64:   256px;
+}
+
+/* =========================================================================
+   Border radius variables
+   ========================================================================= */
+
+:root {
+  --radius-none:  0px;
+  --radius-xs:    2px;
+  --radius-sm:    4px;
+  --radius-md:    8px;
+  --radius-lg:    12px;
+  --radius-xl:    16px;
+  --radius-2xl:   20px;
+  --radius-3xl:   24px;
+  --radius-full:  9999px;
+}
+
+/* =========================================================================
+   Motion variables
+   ========================================================================= */
+
+:root {
+  --duration-instant:  0ms;
+  --duration-faster:   75ms;
+  --duration-fast:     100ms;
+  --duration-normal:   150ms;
+  --duration-moderate: 200ms;
+  --duration-slow:     300ms;
+  --duration-slower:   400ms;
+  --duration-lazy:     500ms;
+
+  --ease-linear:     linear;
+  --ease-in:         cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:        cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-enter:      cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit:       cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-faster:   0ms;
+    --duration-fast:     0ms;
+    --duration-normal:   0ms;
+    --duration-moderate: 0ms;
+    --duration-slow:     0ms;
+    --duration-slower:   0ms;
+    --duration-lazy:     0ms;
+  }
+}
